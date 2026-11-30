@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fiduswriter-gitrepo-export"
 description = "A Fidus Writer plugin to allow publishing of books to a Gitlab/Github repository."
-version = "5.0.0a1"
+version = "5.0.0rc1"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 authors = [
