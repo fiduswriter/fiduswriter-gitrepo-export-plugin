@@ -1,4 +1,5 @@
 import {
+    DestinationSettingsForm,
     Dialog,
     addAlert,
     escapeText,
@@ -61,10 +62,55 @@ export class GitServerManagerDialog {
             title: gettext("Manage Git Servers"),
             width: 500,
             body: content,
-            buttons
+            buttons,
+            onClose: () => settingsForm.destroy()
         })
         dialog.open()
+        const settingsForm = new DestinationSettingsForm({
+            dom: dialog.dialogEl.querySelector<HTMLElement>(
+                "#git-add-server-form"
+            ),
+            label: gettext("Add Git Server"),
+            fields: [
+                {
+                    id: "server_type",
+                    type: "select",
+                    label: gettext("Server Type"),
+                    options: Object.entries(SERVER_TYPE_LABELS).map(
+                        ([value, label]) => ({value, label})
+                    )
+                },
+                {
+                    id: "instance_url",
+                    type: "text",
+                    label: gettext("Instance URL"),
+                    placeholder: "https://code.example.org",
+                    required: values => values.server_type !== "github",
+                    visible: values => values.server_type !== "github"
+                },
+                {
+                    id: "name",
+                    type: "text",
+                    label: gettext("Name (label)"),
+                    placeholder: gettext("My Server")
+                },
+                {
+                    id: "token",
+                    type: "password",
+                    label: gettext("PAT Token"),
+                    required: true
+                }
+            ],
+            values: {server_type: "forgejo"},
+            submitLabel: gettext("Verify & Save"),
+            onChange: values => {
+                dialog.dialogEl.querySelector("#git-scope-note").textContent =
+                    SCOPE_NOTES[String(values.server_type)] || ""
+            },
+            onSubmit: values => this.addServer(dialog, values)
+        })
         this.bind(dialog)
+        settingsForm.focus()
     }
 
     renderServerList(servers) {
@@ -101,75 +147,13 @@ export class GitServerManagerDialog {
         </table>
         <hr>
         <h4>${gettext("Add Git Server")}</h4>
-        <table class="fw-dialog-table">
-            <tr>
-                <th><label for="git-server-type">${gettext("Server Type")}</label></th>
-                <td>
-                    <select id="git-server-type" class="entry-form fw-button fw-light">
-                        <option value="forgejo">Forgejo</option>
-                        <option value="gitea">Gitea</option>
-                        <option value="github">GitHub</option>
-                        <option value="gitlab">GitLab</option>
-                    </select>
-                </td>
-            </tr>
-            <tr id="git-instance-url-row">
-                <th><label for="git-instance-url">${gettext("Instance URL")}</label></th>
-                <td><input type="text" id="git-instance-url" class="fw-text" placeholder="https://code.example.org"></td>
-            </tr>
-            <tr>
-                <th><label for="git-name">${gettext("Name (label)")}</label></th>
-                <td><input type="text" id="git-name" class="fw-text" placeholder="${gettext("My Server")}"></td>
-            </tr>
-            <tr>
-                <th><label for="git-token">${gettext("PAT Token")}</label></th>
-                <td><input type="password" id="git-token" class="fw-text"></td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    <p class="fw-note-el" id="git-scope-note">
-                        ${SCOPE_NOTES.forgejo}
-                    </p>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    <button type="button" id="git-add-server"
-                        class="fw-dialog-titlebar-button ui-widget ui-state-default ui-corner-all ui-button-text-only fw-button fw-dark">
-                        ${gettext("Verify & Save")}
-                    </button>
-                </td>
-            </tr>
-        </table>`
+        <p class="fw-note-el" id="git-scope-note">
+            ${SCOPE_NOTES.forgejo}
+        </p>
+        <div id="git-add-server-form"></div>`
     }
 
     bind(dialog) {
-        const typeSelect = dialog.dialogEl.querySelector("#git-server-type")
-        typeSelect.addEventListener("change", () => {
-            const type = typeSelect.value
-            const urlRow = dialog.dialogEl.querySelector(
-                "#git-instance-url-row"
-            )
-            const scopeNote = dialog.dialogEl.querySelector("#git-scope-note")
-            if (type === "github") {
-                urlRow.style.display = "none"
-            } else {
-                urlRow.style.display = ""
-            }
-            scopeNote.textContent = SCOPE_NOTES[type] || ""
-        })
-        // Initialize visibility
-        if (typeSelect.value === "github") {
-            dialog.dialogEl.querySelector(
-                "#git-instance-url-row"
-            ).style.display = "none"
-        }
-
-        dialog.dialogEl
-            .querySelector("#git-add-server")
-            .addEventListener("click", () => {
-                this.addServer(dialog)
-            })
         dialog.dialogEl.querySelectorAll(".git-delete-server").forEach(btn => {
             btn.addEventListener("click", () => {
                 this.deleteServer(dialog, btn.dataset.serverId)
@@ -177,56 +161,31 @@ export class GitServerManagerDialog {
         })
     }
 
-    addServer(dialog) {
-        const serverType =
-            dialog.dialogEl.querySelector("#git-server-type").value
-        const instanceUrl = dialog.dialogEl
-            .querySelector("#git-instance-url")
-            .value.trim()
-        const name = dialog.dialogEl.querySelector("#git-name").value.trim()
-        const token = dialog.dialogEl.querySelector("#git-token").value.trim()
-        if (serverType !== "github" && !instanceUrl) {
-            addAlert(
-                "error",
-                gettext("Instance URL is required for this server type.")
+    async addServer(dialog, values) {
+        const serverType = String(values.server_type)
+        const instanceUrl = String(values.instance_url || "").trim()
+        const name = String(values.name || "").trim()
+        const token = String(values.token || "").trim()
+        try {
+            await post("/api/gitrepo_export/manage_git_servers/", {
+                server_type: serverType,
+                instance_url: instanceUrl,
+                name,
+                token
+            })
+        } catch (response) {
+            let message = gettext(
+                "Could not verify server. Check the URL and token."
             )
-            return
+            if (response && typeof response.text === "function") {
+                const text = await response.text().catch(() => "")
+                message = text || message
+            }
+            return {ok: false as const, message}
         }
-        if (!token) {
-            addAlert("error", gettext("PAT token is required."))
-            return
-        }
-        post("/api/gitrepo_export/manage_git_servers/", {
-            server_type: serverType,
-            instance_url: instanceUrl,
-            name,
-            token
-        })
-            .then(() => {
-                addAlert("info", gettext("Git server added successfully."))
-                dialog.close()
-                this.open()
-            })
-            .catch(response => {
-                if (response && response.text) {
-                    response.text().then(text => {
-                        addAlert(
-                            "error",
-                            text ||
-                                gettext(
-                                    "Could not verify server. Check the URL and token."
-                                )
-                        )
-                    })
-                } else {
-                    addAlert(
-                        "error",
-                        gettext(
-                            "Could not verify server. Check the URL and token."
-                        )
-                    )
-                }
-            })
+        addAlert("info", gettext("Git server added successfully."))
+        dialog.close()
+        this.open()
     }
 
     deleteServer(dialog, serverId) {

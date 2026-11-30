@@ -1,5 +1,5 @@
 import {getMissingChapterData} from "@fiduswriter/books/exporter/tools"
-import {Dialog, addAlert, escapeText, gettext} from "fwtoolkit"
+import {PromptDialog, addAlert, gettext} from "fwtoolkit"
 import {createChapterLoader} from "../../books/adapters/chapter-loader"
 import {
     DOCXBookGitlabExporter,
@@ -53,41 +53,28 @@ export class GitlabBookProcessor {
                 ).then(() => this.publishBook(commitMessage))
             )
             .catch(error => {
-                console.error("GitlabBookProcessor error:", error)
+                if (error) {
+                    console.error("GitlabBookProcessor error:", error)
+                }
             })
     }
 
     getCommitMessage() {
-        return new Promise((resolve, reject) => {
-            const buttons = [
-                {
-                    text: gettext("Submit"),
-                    classes: "fw-dark",
-                    click: () => {
-                        const commitMessage =
-                            dialog.dialogEl.querySelector(".commit-message")
-                                .value || gettext("Update from Fidus Writer")
-                        dialog.close()
-                        resolve(commitMessage)
-                    }
-                },
-                {
-                    type: "cancel",
-                    click: () => {
-                        dialog.close()
-                        reject()
-                    }
-                }
-            ]
-            const dialog = new Dialog({
-                title: gettext("Commit message"),
-                height: 150,
-                body: `<p>${gettext("Updating")}: ${escapeText(this.book.title)}
-                    <input type="text" class="commit-message" placeholder="${gettext("Enter commit message")}"></p>`,
-                buttons
-            })
-            dialog.open()
+        return new PromptDialog({
+            title: gettext("Commit message"),
+            description: `${gettext("Updating")}: ${this.book.title}`,
+            label: gettext("Commit message"),
+            placeholder: gettext("Enter commit message"),
+            submitText: gettext("Submit"),
+            trim: false
         })
+            .init()
+            .then(result => {
+                if (result.status === "cancelled") {
+                    return Promise.reject()
+                }
+                return result.value || gettext("Update from Fidus Writer")
+            })
     }
 
     publishBook(commitMessage) {
