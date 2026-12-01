@@ -307,11 +307,11 @@ class GitrepoExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
             # Enter commit message
             WebDriverWait(self.driver, self.wait_time).until(
                 EC.presence_of_element_located(
-                    (By.CSS_SELECTOR, ".commit-message")
+                    (By.CSS_SELECTOR, ".fw-dialog-preset-input")
                 )
             )
             self.driver.find_element(
-                By.CSS_SELECTOR, ".commit-message"
+                By.CSS_SELECTOR, ".fw-dialog-preset-input"
             ).send_keys("Test commit")
             submit_btn2 = self.driver.find_element(
                 By.XPATH,
@@ -573,12 +573,12 @@ class GitlabExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # Enter commit message
         WebDriverWait(self.driver, self.wait_time).until(
             EC.presence_of_element_located(
-                (By.CSS_SELECTOR, ".commit-message")
+                (By.CSS_SELECTOR, ".fw-dialog-preset-input")
             )
         )
-        self.driver.find_element(By.CSS_SELECTOR, ".commit-message").send_keys(
-            "Test GitLab commit"
-        )
+        self.driver.find_element(
+            By.CSS_SELECTOR, ".fw-dialog-preset-input"
+        ).send_keys("Test GitLab commit")
         self.driver.find_element(
             By.XPATH,
             '//*[contains(@class, "fw-button") and normalize-space()="Submit"]',
@@ -834,12 +834,12 @@ class ForgejoDocumentExportTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # Enter commit message
         WebDriverWait(self.driver, self.wait_time).until(
             EC.presence_of_element_located(
-                (By.CSS_SELECTOR, ".commit-message")
+                (By.CSS_SELECTOR, ".fw-dialog-preset-input")
             )
         )
-        self.driver.find_element(By.CSS_SELECTOR, ".commit-message").send_keys(
-            "Test Forgejo commit"
-        )
+        self.driver.find_element(
+            By.CSS_SELECTOR, ".fw-dialog-preset-input"
+        ).send_keys("Test Forgejo commit")
         self.driver.find_element(
             By.XPATH,
             '//*[contains(@class, "fw-button") and normalize-space()="Submit"]',
