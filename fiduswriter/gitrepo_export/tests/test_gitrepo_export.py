@@ -189,10 +189,16 @@ class GitrepoExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
             # Create a document
             self.create_document("Chapter 1")
 
-            # Go to books overview
+            # Go to books overview (Design 5: via the site menu drawer)
+            self.retry_click(
+                self.driver, (By.CSS_SELECTOR, "#fw-site-menu-btn")
+            )
             WebDriverWait(self.driver, self.wait_time).until(
-                EC.presence_of_element_located(
-                    (By.CSS_SELECTOR, 'a[href="/books/"]')
+                EC.element_to_be_clickable(
+                    (
+                        By.CSS_SELECTOR,
+                        '.fw-site-menu-drawer a[href="/books/"]',
+                    )
                 )
             ).click()
 
@@ -487,10 +493,14 @@ class GitlabExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # Create a document
         self.create_document("Chapter 1")
 
-        # Go to books overview
+        # Go to books overview (Design 5: via the site menu drawer)
+        self.retry_click(self.driver, (By.CSS_SELECTOR, "#fw-site-menu-btn"))
         WebDriverWait(self.driver, self.wait_time).until(
-            EC.presence_of_element_located(
-                (By.CSS_SELECTOR, 'a[href="/books/"]')
+            EC.element_to_be_clickable(
+                (
+                    By.CSS_SELECTOR,
+                    '.fw-site-menu-drawer a[href="/books/"]',
+                )
             )
         ).click()
 
