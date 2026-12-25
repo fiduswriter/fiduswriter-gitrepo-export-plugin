@@ -1,9 +1,9 @@
 {
     dependencies: {
         "@fiduswriter/books": "^0.2.4",
-        "@fiduswriter/frontend": "^0.1.94",
+        "@fiduswriter/frontend": "^0.1.101",
         "@fiduswriter/pandoc": "^0.1.7",
-        "fwtoolkit": "^1.0.12",
+        "fwtoolkit": "^1.1.2",
         "jszip": "^3.10.1"
     }
 }
