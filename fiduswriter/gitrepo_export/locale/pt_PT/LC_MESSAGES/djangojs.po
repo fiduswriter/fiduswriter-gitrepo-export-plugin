@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-02 17:43+0000\n"
+"POT-Creation-Date: 2026-12-19 06:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,67 +17,67 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/books_overview.js:120
+#: assets/js/modules/gitrepo_export/books_overview.ts:120
 msgid "There is no git repository registered for the book:"
 msgstr "Não há repositório git registrado para o livro:"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/books_overview.js:129
+#: assets/js/modules/gitrepo_export/books_overview.ts:129
 msgid "You do not have access to the repository:"
 msgstr "Você não tem acesso ao repositório:"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/books_overview.js:181
-#: gitrepo_export/static/js/modules/gitrepo_export/books_overview.js:209
-#: gitrepo_export/static/js/modules/gitrepo_export/documents_overview.js:154
-#: gitrepo_export/static/js/modules/gitrepo_export/editor.js:114
+#: assets/js/modules/gitrepo_export/books_overview.ts:181
+#: assets/js/modules/gitrepo_export/books_overview.ts:209
+#: assets/js/modules/gitrepo_export/documents_overview.ts:154
+#: assets/js/modules/gitrepo_export/editor.ts:115
 msgid "Export to Git Repository"
 msgstr "Exportar para o repositório Git"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/books_overview.js:182
+#: assets/js/modules/gitrepo_export/books_overview.ts:182
 msgid "Export selected to Git repository."
 msgstr "Exportar selecionado para o repositório Git."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/books_overview.js:210
+#: assets/js/modules/gitrepo_export/books_overview.ts:210
 msgid "Export book to git repository."
 msgstr "Exporte o livro para o repositório git."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/books_overview.js:268
-#: gitrepo_export/static/js/modules/gitrepo_export/documents_overview.js:217
-#: gitrepo_export/static/js/modules/gitrepo_export/templates.js:39
-#: gitrepo_export/static/js/modules/gitrepo_export/templates.js:176
+#: assets/js/modules/gitrepo_export/books_overview.ts:268
+#: assets/js/modules/gitrepo_export/documents_overview.ts:217
+#: assets/js/modules/gitrepo_export/templates.ts:39
+#: assets/js/modules/gitrepo_export/templates.ts:176
 msgid "Git repository"
 msgstr "Repositório Git"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/books_overview.js:269
-#: gitrepo_export/static/js/modules/gitrepo_export/documents_overview.js:218
+#: assets/js/modules/gitrepo_export/books_overview.ts:269
+#: assets/js/modules/gitrepo_export/documents_overview.ts:218
 msgid "Git repository related settings"
 msgstr "Configurações relacionadas ao repositório Git"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/documents_overview.js:106
+#: assets/js/modules/gitrepo_export/documents_overview.ts:106
 msgid "There is no git repository registered for the document:"
 msgstr "Não há repositório git registrado para o documento:"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/documents_overview.js:115
+#: assets/js/modules/gitrepo_export/documents_overview.ts:115
 msgid "You do not have access to the repository."
 msgstr "Você não tem acesso ao repositório."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/documents_overview.js:155
+#: assets/js/modules/gitrepo_export/documents_overview.ts:155
 msgid "Export selected documents to Git repository."
 msgstr "Exporte documentos selecionados para o repositório Git."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/editor.js:116
+#: assets/js/modules/gitrepo_export/editor.ts:117
 msgid "Export the current document to the configured git repository."
 msgstr "Exporte o documento atual para o repositório git configurado."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/editor.js:133
+#: assets/js/modules/gitrepo_export/editor.ts:134
 msgid "Git Repository"
 msgstr "Repositório Git"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/editor.js:135
+#: assets/js/modules/gitrepo_export/editor.ts:136
 msgid "Configure the git repository and export formats for this document."
 msgstr ""
 "Configure o repositório git e os formatos de exportação para este documento."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/editor.js:151
+#: assets/js/modules/gitrepo_export/editor.ts:152
 msgid ""
 "No git repository configured for this document. Configure it in Settings → "
 "Git Repository."
@@ -85,103 +85,109 @@ msgstr ""
 "Nenhum repositório git configurado para este documento. Configure-o em "
 "Configurações → Repositório Git."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/editor.js:196
+#: assets/js/modules/gitrepo_export/editor.ts:197
 msgid "Unknown repository type."
 msgstr "Tipo de repositório desconhecido."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/editor.js:234
+#: assets/js/modules/gitrepo_export/editor.ts:235
 msgid "Git Repository Settings"
 msgstr "Configurações do repositório Git"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/editor.js:240
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/book_processor.js:48
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/document_processor.js:46
-#: gitrepo_export/static/js/modules/gitrepo_export/github/book_processor.js:53
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:46
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/book_processor.js:53
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/document_processor.js:46
+#: assets/js/modules/gitrepo_export/editor.ts:241
+#: assets/js/modules/gitrepo_export/forgejo/book_processor.ts:63
+#: assets/js/modules/gitrepo_export/forgejo/document_processor.ts:55
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:68
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:48
+#: assets/js/modules/gitrepo_export/gitlab/book_processor.ts:68
+#: assets/js/modules/gitrepo_export/gitlab/document_processor.ts:48
 msgid "Submit"
 msgstr "Enviar"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/fidus_exporters.js:62
+#: assets/js/modules/gitrepo_export/fidus_exporters.ts:62
 msgid "Book cannot be exported due to lack of chapters."
 msgstr "O livro não pode ser exportado por falta de capítulos."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/book_processor.js:53
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/document_processor.js:51
-#: gitrepo_export/static/js/modules/gitrepo_export/github/book_processor.js:58
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:51
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/book_processor.js:58
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/document_processor.js:51
-msgid "Update from Fidus Writer"
-msgstr "Atualização do Fidus Writer"
-
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/book_processor.js:67
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/document_processor.js:65
-#: gitrepo_export/static/js/modules/gitrepo_export/github/book_processor.js:72
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:65
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/book_processor.js:72
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/document_processor.js:65
+#: assets/js/modules/gitrepo_export/forgejo/book_processor.ts:59
+#: assets/js/modules/gitrepo_export/forgejo/book_processor.ts:61
+#: assets/js/modules/gitrepo_export/forgejo/document_processor.ts:51
+#: assets/js/modules/gitrepo_export/forgejo/document_processor.ts:53
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:64
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:66
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:44
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:46
+#: assets/js/modules/gitrepo_export/gitlab/book_processor.ts:64
+#: assets/js/modules/gitrepo_export/gitlab/book_processor.ts:66
+#: assets/js/modules/gitrepo_export/gitlab/document_processor.ts:44
+#: assets/js/modules/gitrepo_export/gitlab/document_processor.ts:46
 msgid "Commit message"
 msgstr "Confirmar mensagem"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/book_processor.js:69
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/document_processor.js:67
-#: gitrepo_export/static/js/modules/gitrepo_export/github/book_processor.js:74
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:67
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/book_processor.js:74
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/document_processor.js:67
+#: assets/js/modules/gitrepo_export/forgejo/book_processor.ts:60
+#: assets/js/modules/gitrepo_export/forgejo/document_processor.ts:52
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:65
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:45
+#: assets/js/modules/gitrepo_export/gitlab/book_processor.ts:65
+#: assets/js/modules/gitrepo_export/gitlab/document_processor.ts:45
 msgid "Updating"
 msgstr "Atualizando"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/book_processor.js:70
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/document_processor.js:68
-#: gitrepo_export/static/js/modules/gitrepo_export/github/book_processor.js:75
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:68
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/book_processor.js:75
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/document_processor.js:68
+#: assets/js/modules/gitrepo_export/forgejo/book_processor.ts:62
+#: assets/js/modules/gitrepo_export/forgejo/document_processor.ts:54
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:67
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:47
+#: assets/js/modules/gitrepo_export/gitlab/book_processor.ts:67
+#: assets/js/modules/gitrepo_export/gitlab/document_processor.ts:47
 msgid "Enter commit message"
 msgstr "Insira a mensagem de confirmação"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/book_processor.js:78
+#: assets/js/modules/gitrepo_export/forgejo/book_processor.ts:71
+#: assets/js/modules/gitrepo_export/forgejo/document_processor.ts:63
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:76
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:56
+#: assets/js/modules/gitrepo_export/gitlab/book_processor.ts:76
+#: assets/js/modules/gitrepo_export/gitlab/document_processor.ts:56
+msgid "Update from Fidus Writer"
+msgstr "Atualização do Fidus Writer"
+
+#: assets/js/modules/gitrepo_export/forgejo/book_processor.ts:76
 msgid "Book publishing to Forgejo initiated."
 msgstr "Iniciada a publicação de livros em Forgejo."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/book_processor.js:154
-#: gitrepo_export/static/js/modules/gitrepo_export/github/book_processor.js:169
+#: assets/js/modules/gitrepo_export/forgejo/book_processor.ts:152
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:167
 msgid "Could not publish some parts of book to repository."
 msgstr "Não foi possível publicar algumas partes do livro no repositório."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/book_processor.js:160
-#: gitrepo_export/static/js/modules/gitrepo_export/github/book_processor.js:183
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/book_processor.js:163
+#: assets/js/modules/gitrepo_export/forgejo/book_processor.ts:158
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:181
+#: assets/js/modules/gitrepo_export/gitlab/book_processor.ts:161
 msgid "Book published to repository successfully!"
 msgstr "Livro publicado no repositório com sucesso!"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/document_processor.js:167
+#: assets/js/modules/gitrepo_export/forgejo/document_processor.ts:159
 msgid "Document publishing to Forgejo initiated."
 msgstr "Publicação de documentos no Forgejo iniciada."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/document_processor.js:204
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:201
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/document_processor.js:201
+#: assets/js/modules/gitrepo_export/forgejo/document_processor.ts:196
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:186
+#: assets/js/modules/gitrepo_export/gitlab/document_processor.ts:186
 #, javascript-format
 msgid "No %s export template found for document."
 msgstr "Nenhum modelo de exportação %s encontrado para o documento."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/document_processor.js:296
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:231
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/document_processor.js:235
+#: assets/js/modules/gitrepo_export/forgejo/document_processor.ts:288
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:216
+#: assets/js/modules/gitrepo_export/gitlab/document_processor.ts:220
 msgid "Could not publish document to repository."
 msgstr "Não foi possível publicar o documento no repositório."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/forgejo/document_processor.js:302
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:251
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/document_processor.js:229
+#: assets/js/modules/gitrepo_export/forgejo/document_processor.ts:294
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:236
+#: assets/js/modules/gitrepo_export/gitlab/document_processor.ts:214
 msgid "Document published to repository successfully!"
 msgstr "Documento publicado no repositório com sucesso!"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:12
+#: assets/js/modules/gitrepo_export/git_server_management.ts:21
 msgid ""
 "Use a Classic Personal Access Token (Settings → Developer settings → "
 "Personal access tokens → Tokens (classic)). Fine-grained tokens are not "
@@ -191,17 +197,17 @@ msgstr ""
 "desenvolvedor → Tokens de acesso pessoal → Tokens (clássico)). Tokens "
 "refinados não são suportados. O token precisa do escopo 'repo'."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:15
+#: assets/js/modules/gitrepo_export/git_server_management.ts:24
 msgid ""
-"Use a Personal Access Token from your User Settings → Access Tokens. Project "
-"or Group tokens will not work. The token needs the 'api' scope."
+"Use a Personal Access Token from your User Settings → Access Tokens. Project"
+" or Group tokens will not work. The token needs the 'api' scope."
 msgstr ""
 "Use um token de acesso pessoal em Configurações do usuário → Tokens de "
 "acesso. Os tokens de projeto ou grupo não funcionarão. O token precisa do "
 "escopo 'api'."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:18
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:21
+#: assets/js/modules/gitrepo_export/git_server_management.ts:27
+#: assets/js/modules/gitrepo_export/git_server_management.ts:30
 msgid ""
 "The token needs the following scopes: 'repo' (to read and write repository "
 "contents) and 'read:user' (to list your repositories)."
@@ -209,158 +215,156 @@ msgstr ""
 "O token precisa dos seguintes escopos: 'repo' (para ler e escrever o "
 "conteúdo do repositório) e 'read:user' (para listar seus repositórios)."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:42
+#: assets/js/modules/gitrepo_export/git_server_management.ts:51
 msgid "Close"
 msgstr "Fechar"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:53
-#: gitrepo_export/static/js/modules/gitrepo_export/profile.js:15
+#: assets/js/modules/gitrepo_export/git_server_management.ts:62
+#: assets/js/modules/gitrepo_export/profile.ts:16
 msgid "Manage Git Servers"
 msgstr "Gerenciar servidores Git"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:75
-msgid "Delete"
-msgstr "Excluir"
-
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:81
-msgid "No git servers configured."
-msgstr "Nenhum servidor git configurado."
-
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:86
-msgid "Type"
-msgstr "Tipo"
-
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:87
-msgid "Name"
-msgstr "Nome"
-
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:88
-msgid "URL"
-msgstr "URL"
-
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:95
+#: assets/js/modules/gitrepo_export/git_server_management.ts:73
+#: assets/js/modules/gitrepo_export/git_server_management.ts:149
 msgid "Add Git Server"
 msgstr "Adicionar servidor Git"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:98
+#: assets/js/modules/gitrepo_export/git_server_management.ts:78
 msgid "Server Type"
 msgstr "Tipo de servidor"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:109
+#: assets/js/modules/gitrepo_export/git_server_management.ts:86
 msgid "Instance URL"
 msgstr "URL da instância"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:113
+#: assets/js/modules/gitrepo_export/git_server_management.ts:94
 msgid "Name (label)"
 msgstr "Nome (rótulo)"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:114
+#: assets/js/modules/gitrepo_export/git_server_management.ts:95
 msgid "My Server"
 msgstr "Meu servidor"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:117
+#: assets/js/modules/gitrepo_export/git_server_management.ts:100
 msgid "PAT Token"
 msgstr "Token PAT"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:131
+#: assets/js/modules/gitrepo_export/git_server_management.ts:105
 msgid "Verify & Save"
 msgstr "Verifique e salve"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:183
-msgid "Instance URL is required for this server type."
-msgstr "O URL da instância é obrigatório para este tipo de servidor."
+#: assets/js/modules/gitrepo_export/git_server_management.ts:129
+msgid "Delete"
+msgstr "Excluir"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:188
-msgid "PAT token is required."
-msgstr "O token PAT é obrigatório."
+#: assets/js/modules/gitrepo_export/git_server_management.ts:135
+msgid "No git servers configured."
+msgstr "Nenhum servidor git configurado."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:198
-msgid "Git server added successfully."
-msgstr "Servidor Git adicionado com sucesso."
+#: assets/js/modules/gitrepo_export/git_server_management.ts:140
+msgid "Type"
+msgstr "Tipo"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:209
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:217
+#: assets/js/modules/gitrepo_export/git_server_management.ts:141
+msgid "Name"
+msgstr "Nome"
+
+#: assets/js/modules/gitrepo_export/git_server_management.ts:142
+msgid "URL"
+msgstr "URL"
+
+#: assets/js/modules/gitrepo_export/git_server_management.ts:178
 msgid "Could not verify server. Check the URL and token."
 msgstr "Não foi possível verificar o servidor. Verifique o URL e o token."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:240
+#: assets/js/modules/gitrepo_export/git_server_management.ts:186
+msgid "Git server added successfully."
+msgstr "Servidor Git adicionado com sucesso."
+
+#: assets/js/modules/gitrepo_export/git_server_management.ts:207
 msgid "Git server deleted."
 msgstr "Servidor Git excluído."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/git_server_management.js:245
+#: assets/js/modules/gitrepo_export/git_server_management.ts:212
 msgid "Could not delete git server."
 msgstr "Não foi possível excluir o servidor git."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/github/book_processor.js:83
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:81
 msgid "Book publishing to GitHub initiated."
 msgstr "Publicação de livros no GitHub iniciada."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/github/book_processor.js:158
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:156
 msgid "Book already up to date in repository."
 msgstr "Livro já atualizado no repositório."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/github/book_processor.js:163
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/book_processor.js:168
+#: assets/js/modules/gitrepo_export/github/book_processor.ts:161
+#: assets/js/modules/gitrepo_export/gitlab/book_processor.ts:166
 msgid "Could not publish book to repository."
 msgstr "Não foi possível publicar o livro no repositório."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:167
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:152
 msgid "Document publishing to GitHub initiated."
 msgstr "Publicação de documentos no GitHub iniciada."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:225
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:210
 msgid "Document already up to date in repository."
 msgstr "Documento já atualizado no repositório."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/github/document_processor.js:237
+#: assets/js/modules/gitrepo_export/github/document_processor.ts:222
 msgid "Could not publish some parts of document to repository."
 msgstr "Não foi possível publicar algumas partes do documento no repositório."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/book_processor.js:83
+#: assets/js/modules/gitrepo_export/gitlab/book_processor.ts:81
 msgid "Book publishing to GitLab initiated."
 msgstr "Publicação de livros no GitLab iniciada."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/gitlab/document_processor.js:167
+#: assets/js/modules/gitrepo_export/gitlab/document_processor.ts:152
 msgid "Document publishing to GitLab initiated."
 msgstr "Publicação de documentos no GitLab iniciada."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/profile.js:11
+#: assets/js/modules/gitrepo_export/profile.ts:12
 msgid "Git Repository Servers"
 msgstr "Servidores de repositório Git"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/profile.js:13
+#: assets/js/modules/gitrepo_export/profile.ts:14
 msgid ""
 "Manage git servers (GitHub, GitLab, Forgejo, Gitea) for exporting documents "
 "to Git repositories."
 msgstr ""
-"Gerenciar servidores git (GitHub, GitLab, Forgejo, Gitea) para exportação de "
-"documentos para repositórios Git."
+"Gerenciar servidores git (GitHub, GitLab, Forgejo, Gitea) para exportação de"
+" documentos para repositórios Git."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/templates.js:22
+#: assets/js/modules/gitrepo_export/templates.ts:22
 msgid "No git repositories available."
 msgstr "Nenhum repositório git disponível."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/templates.js:23
+#: assets/js/modules/gitrepo_export/templates.ts:23
 msgid ""
 "Add a git server (Forgejo, Gitea, GitHub or GitLab) using the button above."
 msgstr ""
 "Adicione um servidor git (Forgejo, Gitea, GitHub ou GitLab) usando o botão "
 "acima."
 
-#: gitrepo_export/static/js/modules/gitrepo_export/templates.js:43
-#: gitrepo_export/static/js/modules/gitrepo_export/templates.js:180
+#: assets/js/modules/gitrepo_export/templates.ts:43
+#: assets/js/modules/gitrepo_export/templates.ts:180
 msgid "Select git repository to export to"
 msgstr "Selecione o repositório git para exportar"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/templates.js:65
-#: gitrepo_export/static/js/modules/gitrepo_export/templates.js:201
+#: assets/js/modules/gitrepo_export/templates.ts:65
+#: assets/js/modules/gitrepo_export/templates.ts:201
 msgid "Reload"
 msgstr "Recarregar"
 
-#: gitrepo_export/static/js/modules/gitrepo_export/templates.js:68
-#: gitrepo_export/static/js/modules/gitrepo_export/templates.js:204
+#: assets/js/modules/gitrepo_export/templates.ts:68
+#: assets/js/modules/gitrepo_export/templates.ts:204
 msgid "Manage git repositories"
 msgstr "Gerenciar repositórios git"
+
+#~ msgid "Instance URL is required for this server type."
+#~ msgstr "O URL da instância é obrigatório para este tipo de servidor."
+
+#~ msgid "PAT token is required."
+#~ msgstr "O token PAT é obrigatório."
 
 #~ msgid "Export EPUB"
 #~ msgstr "Exportar EPUB"

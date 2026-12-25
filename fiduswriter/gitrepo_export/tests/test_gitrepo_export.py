@@ -39,11 +39,24 @@ class MockGitHubHandler(BaseHTTPRequestHandler):
         MockGitHubHandler.sha_counter += 1
         return f"sha{MockGitHubHandler.sha_counter:04d}"
 
+    def _read_body(self):
+        # Always drain the request body before responding. Closing the
+        # socket with unread data sends a TCP reset which kills the
+        # proxied response on the client side.
+        try:
+            length = int(self.headers.get("Content-Length", 0) or 0)
+        except ValueError:
+            length = 0
+        if length:
+            self.rfile.read(length)
+
     def _send_json(self, data, status=200):
+        body = json.dumps(data).encode(encoding="utf_8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(json.dumps(data).encode(encoding="utf_8"))
+        self.wfile.write(body)
 
     def do_GET(self):
         if self.path.startswith("/user/repos"):
@@ -176,10 +189,16 @@ class GitrepoExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
             # Create a document
             self.create_document("Chapter 1")
 
-            # Go to books overview
+            # Go to books overview (Design 5: via the site menu drawer)
+            self.retry_click(
+                self.driver, (By.CSS_SELECTOR, "#fw-site-menu-btn")
+            )
             WebDriverWait(self.driver, self.wait_time).until(
-                EC.presence_of_element_located(
-                    (By.CSS_SELECTOR, 'a[href="/books/"]')
+                EC.element_to_be_clickable(
+                    (
+                        By.CSS_SELECTOR,
+                        '.fw-site-menu-drawer a[href="/books/"]',
+                    )
                 )
             ).click()
 
@@ -197,7 +216,7 @@ class GitrepoExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
                 By.CSS_SELECTOR, 'a[href="#optionTab1"]'
             ).click()
             self.driver.find_element(
-                By.CSS_SELECTOR, "#book-document-list .file .file-name"
+                By.CSS_SELECTOR, "#book-document-list .fw-file .fw-file-name"
             ).click()
             self.driver.find_element(By.ID, "add-chapter").click()
 
@@ -237,7 +256,7 @@ class GitrepoExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
                 EC.presence_of_element_located(
                     (
                         By.XPATH,
-                        '//*[contains(@class, "ui-button") and normalize-space()="Submit"]',
+                        '//*[contains(@class, "fw-button") and normalize-space()="Submit"]',
                     )
                 )
             )
@@ -294,15 +313,15 @@ class GitrepoExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
             # Enter commit message
             WebDriverWait(self.driver, self.wait_time).until(
                 EC.presence_of_element_located(
-                    (By.CSS_SELECTOR, ".commit-message")
+                    (By.CSS_SELECTOR, ".fw-dialog-preset-input")
                 )
             )
             self.driver.find_element(
-                By.CSS_SELECTOR, ".commit-message"
+                By.CSS_SELECTOR, ".fw-dialog-preset-input"
             ).send_keys("Test commit")
             submit_btn2 = self.driver.find_element(
                 By.XPATH,
-                '//*[contains(@class, "ui-button") and normalize-space()="Submit"]',
+                '//*[contains(@class, "fw-button") and normalize-space()="Submit"]',
             )
             self.driver.execute_script("arguments[0].click();", submit_btn2)
 
@@ -311,7 +330,7 @@ class GitrepoExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
                 EC.presence_of_element_located(
                     (
                         By.CSS_SELECTOR,
-                        "body #alerts-outer-wrapper .alerts-info",
+                        "body #fw-alerts-outer-wrapper .alerts-info",
                     )
                 )
             )
@@ -320,7 +339,8 @@ class GitrepoExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
             # success message specifically by polling text content.
             def success_alert_present(driver):
                 alerts = driver.find_elements(
-                    By.CSS_SELECTOR, "body #alerts-outer-wrapper .alerts-info"
+                    By.CSS_SELECTOR,
+                    "body #fw-alerts-outer-wrapper .alerts-info",
                 )
                 for alert in alerts:
                     if (
@@ -473,10 +493,14 @@ class GitlabExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # Create a document
         self.create_document("Chapter 1")
 
-        # Go to books overview
+        # Go to books overview (Design 5: via the site menu drawer)
+        self.retry_click(self.driver, (By.CSS_SELECTOR, "#fw-site-menu-btn"))
         WebDriverWait(self.driver, self.wait_time).until(
-            EC.presence_of_element_located(
-                (By.CSS_SELECTOR, 'a[href="/books/"]')
+            EC.element_to_be_clickable(
+                (
+                    By.CSS_SELECTOR,
+                    '.fw-site-menu-drawer a[href="/books/"]',
+                )
             )
         ).click()
 
@@ -493,7 +517,7 @@ class GitlabExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
             By.CSS_SELECTOR, 'a[href="#optionTab1"]'
         ).click()
         self.driver.find_element(
-            By.CSS_SELECTOR, "#book-document-list .file .file-name"
+            By.CSS_SELECTOR, "#book-document-list .fw-file .fw-file-name"
         ).click()
         self.driver.find_element(By.ID, "add-chapter").click()
 
@@ -524,7 +548,7 @@ class GitlabExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # Save the book
         self.driver.find_element(
             By.XPATH,
-            '//*[contains(@class, "ui-button") and normalize-space()="Submit"]',
+            '//*[contains(@class, "fw-button") and normalize-space()="Submit"]',
         ).click()
         time.sleep(2)
 
@@ -559,15 +583,15 @@ class GitlabExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # Enter commit message
         WebDriverWait(self.driver, self.wait_time).until(
             EC.presence_of_element_located(
-                (By.CSS_SELECTOR, ".commit-message")
+                (By.CSS_SELECTOR, ".fw-dialog-preset-input")
             )
         )
-        self.driver.find_element(By.CSS_SELECTOR, ".commit-message").send_keys(
-            "Test GitLab commit"
-        )
+        self.driver.find_element(
+            By.CSS_SELECTOR, ".fw-dialog-preset-input"
+        ).send_keys("Test GitLab commit")
         self.driver.find_element(
             By.XPATH,
-            '//*[contains(@class, "ui-button") and normalize-space()="Submit"]',
+            '//*[contains(@class, "fw-button") and normalize-space()="Submit"]',
         ).click()
 
         # Wait for success alert (may take a while for EPUB generation + API calls)
@@ -575,7 +599,7 @@ class GitlabExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
             EC.presence_of_element_located(
                 (
                     By.CSS_SELECTOR,
-                    "body #alerts-outer-wrapper .alerts-info",
+                    "body #fw-alerts-outer-wrapper .alerts-info",
                 )
             )
         )
@@ -584,7 +608,7 @@ class GitlabExportDummyTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # success message specifically by polling text content.
         def success_alert_present(driver):
             alerts = driver.find_elements(
-                By.CSS_SELECTOR, "body #alerts-outer-wrapper .alerts-info"
+                By.CSS_SELECTOR, "body #fw-alerts-outer-wrapper .alerts-info"
             )
             for alert in alerts:
                 if "Book published to repository successfully!" in alert.text:
@@ -603,11 +627,24 @@ class MockForgejoHandler(BaseHTTPRequestHandler):
         with open("/tmp/mock_forgejo.log", "a") as f:
             f.write(f"{self.command} {self.path}\n")
 
+    def _read_body(self):
+        # Always drain the request body before responding. Closing the
+        # socket with unread data sends a TCP reset which kills the
+        # proxied response on the client side.
+        try:
+            length = int(self.headers.get("Content-Length", 0) or 0)
+        except ValueError:
+            length = 0
+        if length:
+            self.rfile.read(length)
+
     def _send_json(self, data, status=200):
+        body = json.dumps(data).encode(encoding="utf_8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(json.dumps(data).encode(encoding="utf_8"))
+        self.wfile.write(body)
 
     def do_GET(self):
         if self.path.startswith("/api/v1/user/repos"):
@@ -629,12 +666,27 @@ class MockForgejoHandler(BaseHTTPRequestHandler):
         if self.path.startswith(
             "/api/v1/repos/testuser/testforgejorepo/contents/"
         ):
-            self._send_json({"sha": "abc123", "content": ""})
+            # Fresh repository: the requested file does not exist yet.
+            # Returning 404 makes the client use the "create" (POST)
+            # operation instead of trying to update an existing blob.
+            self.send_response(404)
+            self.end_headers()
             return
         self.send_response(404)
         self.end_headers()
 
     def do_POST(self):
+        self._read_body()
+        if self.path.startswith(
+            "/api/v1/repos/testuser/testforgejorepo/contents"
+        ):
+            self._send_json({"commit": {"id": "commit123"}})
+            return
+        self.send_response(404)
+        self.end_headers()
+
+    def do_PUT(self):
+        # Update of an existing file through the contents API.
         if self.path.startswith(
             "/api/v1/repos/testuser/testforgejorepo/contents"
         ):
@@ -762,7 +814,7 @@ class ForgejoDocumentExportTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # Save the settings
         self.driver.find_element(
             By.XPATH,
-            '//*[contains(@class, "ui-button") and normalize-space()="Submit"]',
+            '//*[contains(@class, "fw-button") and normalize-space()="Submit"]',
         ).click()
 
         time.sleep(1)
@@ -792,21 +844,21 @@ class ForgejoDocumentExportTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # Enter commit message
         WebDriverWait(self.driver, self.wait_time).until(
             EC.presence_of_element_located(
-                (By.CSS_SELECTOR, ".commit-message")
+                (By.CSS_SELECTOR, ".fw-dialog-preset-input")
             )
         )
-        self.driver.find_element(By.CSS_SELECTOR, ".commit-message").send_keys(
-            "Test Forgejo commit"
-        )
+        self.driver.find_element(
+            By.CSS_SELECTOR, ".fw-dialog-preset-input"
+        ).send_keys("Test Forgejo commit")
         self.driver.find_element(
             By.XPATH,
-            '//*[contains(@class, "ui-button") and normalize-space()="Submit"]',
+            '//*[contains(@class, "fw-button") and normalize-space()="Submit"]',
         ).click()
 
         # Wait for success alert
         def success_alert_present(driver):
             alerts = driver.find_elements(
-                By.CSS_SELECTOR, "body #alerts-outer-wrapper .alerts-info"
+                By.CSS_SELECTOR, "body #fw-alerts-outer-wrapper .alerts-info"
             )
             for alert in alerts:
                 if (

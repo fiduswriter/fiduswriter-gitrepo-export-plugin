@@ -17,26 +17,17 @@ jobs:
   pre-commit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         if: github.server_url == 'https://github.com'
         with:
-          python-version: "3.14"
+          python-version: "3.15"
       - name: Install dependencies
         run: |
           pip install pip --upgrade
-          if grep version pyproject.toml | grep -q "dev";
-            then pip install https://github.com/fiduswriter/fiduswriter/archive/develop.zip;
-            else pip install https://github.com/fiduswriter/fiduswriter/archive/main.zip;
-          fi
-          if grep version pyproject.toml | grep -q "dev";
-            then pip install https://github.com/fiduswriter/fiduswriter-books/archive/develop.zip;
-            else pip install https://github.com/fiduswriter/fiduswriter-books/archive/main.zip;
-          fi
-          if grep version pyproject.toml | grep -q "dev";
-            then pip install https://github.com/fiduswriter/fiduswriter-pandoc/archive/develop.zip;
-            else pip install https://github.com/fiduswriter/fiduswriter-pandoc/archive/main.zip;
-          fi
+          pip install https://github.com/fiduswriter/fiduswriter-server-backend/archive/main.zip
+          pip install "https://github.com/fiduswriter/fiduswriter-pandoc-plugin/archive/develop.zip" \
+            || pip install "https://github.com/fiduswriter/fiduswriter-pandoc-plugin/archive/main.zip"
       - uses: pre-commit/action@v3.0.1
   test:
     name: Run tests
@@ -53,32 +44,23 @@ jobs:
             apt-get update
             apt-get install -y google-chrome-stable rsync
       - name: Check out Git repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         if: github.server_url == 'https://github.com'
         with:
-          python-version: "3.14"
+          python-version: "3.15"
       - name: Set up Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
       - name: Install Python dependencies
         run: |
           pip install wheel
           pip install pip --upgrade
-          if grep version pyproject.toml | grep -q "dev";
-            then pip install https://github.com/fiduswriter/fiduswriter/archive/develop.zip;
-            else pip install https://github.com/fiduswriter/fiduswriter/archive/main.zip;
-          fi
-          if grep version pyproject.toml | grep -q "dev";
-            then pip install https://github.com/fiduswriter/fiduswriter-books/archive/develop.zip;
-            else pip install https://github.com/fiduswriter/fiduswriter-books/archive/main.zip;
-          fi
-          if grep version pyproject.toml | grep -q "dev";
-            then pip install https://github.com/fiduswriter/fiduswriter-pandoc/archive/develop.zip;
-            else pip install https://github.com/fiduswriter/fiduswriter-pandoc/archive/main.zip;
-          fi
+          pip install https://github.com/fiduswriter/fiduswriter-server-backend/archive/main.zip
+          pip install "https://github.com/fiduswriter/fiduswriter-pandoc-plugin/archive/develop.zip" \
+            || pip install "https://github.com/fiduswriter/fiduswriter-pandoc-plugin/archive/main.zip"
           cd fiduswriter
           mv ../ci/configuration.py ./
           mv ../ci/.coveragerc ./
@@ -90,9 +72,9 @@ jobs:
           pip install selenium
           coverage run --concurrency=multiprocessing,thread $(which fiduswriter) setup --no-static
       - name: Run tests
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@v4
         with:
-          timeout_minutes: 8
+          timeout_minutes: 15
           max_attempts: 3
           retry_on: error
           command: |
